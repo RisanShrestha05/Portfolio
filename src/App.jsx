@@ -1,0 +1,439 @@
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { Signature } from "@/components/ui/signature";
+import { AnimatedNavFramer } from "@/components/ui/navigation-menu";
+import { ChromeArcs } from "@/components/ui/chrome-arcs";
+import { DockTabs } from "@/components/ui/dock-tabs";
+import figma from "devicon/icons/figma/figma-original.svg";
+import xd from "devicon/icons/xd/xd-original.svg";
+import canva from "devicon/icons/canva/canva-original.svg";
+import notion from "devicon/icons/notion/notion-original.svg";
+import vscode from "devicon/icons/vscode/vscode-original.svg";
+import git from "devicon/icons/git/git-original.svg";
+import github from "devicon/icons/github/github-original.svg";
+import html5 from "devicon/icons/html5/html5-original.svg";
+import css3 from "devicon/icons/css3/css3-original.svg";
+import javascript from "devicon/icons/javascript/javascript-original.svg";
+import react from "devicon/icons/react/react-original.svg";
+
+const LINKEDIN = "https://www.linkedin.com/in/risan-shrestha-1a3755404/";
+const INK = "#1f1f1f";
+const PAPER = "#e6e6e6";
+const RED = "#e5262b";
+const clamp = (v) => Math.min(1, Math.max(0, v));
+
+/* ---------- today's date, e.g. "27 Nov, 2026" ---------- */
+function formatToday() {
+  const d = new Date();
+  const month = d.toLocaleDateString("en-US", { month: "short" });
+  return `${d.getDate()} ${month}, ${d.getFullYear()}`;
+}
+
+/* ---------- scroll + viewport state for the hero circle ---------- */
+function useScrollState() {
+  const [s, setS] = useState({ y: 0, w: 1200, h: 800 });
+  useEffect(() => {
+    const update = () =>
+      setS({ y: window.scrollY, w: window.innerWidth, h: window.innerHeight });
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  return s;
+}
+
+/* ---------- window height ---------- */
+function useViewportHeight() {
+  const [vh, setVh] = useState(800);
+  useEffect(() => {
+    const update = () => setVh(window.innerHeight);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+  return vh;
+}
+
+/* ---------- natural height of an element (not affected by animations) ---------- */
+function useElementHeight(ref) {
+  const [h, setH] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = () => setH(el.offsetHeight);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
+  return h;
+}
+
+/* ---------- the hero layout, drawn twice (dark ink / light ink) ---------- */
+function HeroContent({ ink, date }) {
+  return (
+    <div
+      className="absolute inset-0 flex flex-col px-6 pb-6 pt-[88px] md:px-10 lg:pt-6"
+      style={{ color: ink }}
+    >
+      <nav className="flex shrink-0 items-start justify-between whitespace-nowrap text-[14px] leading-[20px] [text-size-adjust:none]">
+        <span className="font-semibold">Risan Shrestha</span>
+        <div className="flex items-start gap-4 sm:gap-6">
+          <span>{date}</span>
+          <a
+            href={LINKEDIN}
+            target="_blank"
+            rel="noreferrer"
+            className="hover:underline focus-visible:underline"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </nav>
+
+      <div className="relative flex flex-1 items-center justify-center">
+        <h1 className="select-none text-[17vw] font-extrabold leading-none tracking-[-0.075em]">
+          portfolio
+        </h1>
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="-rotate-[4deg]">
+            <Signature
+              text="Risan Shrestha"
+              color={RED}
+              fontSize={100}
+              className="h-auto w-[33vw]"
+              duration={2}
+              delay={0.6}
+            />
+          </div>
+        </div>
+      </div>
+
+      <p className="shrink-0 whitespace-nowrap text-[14px] leading-[20px] [text-size-adjust:none]">
+        UI/UX and product designer, Kathmandu, Nepal
+      </p>
+    </div>
+  );
+}
+
+/* ---------- hero: circle rises, then expands and inverts the page ---------- */
+function Hero() {
+  const { y, w, h } = useScrollState();
+  const date = formatToday();
+
+  const p1 = clamp(y / h);
+  const p2 = clamp((y - h) / h);
+  const p1e = p1 < 0.5 ? 8 * p1 ** 4 : 1 - (-2 * p1 + 2) ** 4 / 2;
+  const p2e = p2 * p2;
+
+  const base = Math.min(380, w * 0.85);
+  const yOff = (1 - p1e) * (h / 2 + base / 2);
+  const cover = Math.max(w, h) * 2.8;
+  const ball = base + p2e * (cover - base);
+
+  return (
+    <div id="home" className="relative h-[300vh]">
+      <section
+        className="sticky top-0 h-screen overflow-hidden"
+        style={{ background: PAPER }}
+      >
+        <div
+          className="absolute left-1/2 top-1/2 rounded-full will-change-transform"
+          style={{
+            width: ball,
+            height: ball,
+            background: INK,
+            transform: `translate(-50%, calc(-50% + ${yOff}px))`,
+          }}
+        />
+
+        <div className="absolute inset-0 z-[2]">
+          <HeroContent ink={INK} date={date} />
+        </div>
+
+        <div
+          className="pointer-events-none absolute inset-0 z-[3]"
+          style={{ clipPath: `circle(${ball / 2}px at ${w / 2}px ${h / 2 + yOff}px)` }}
+          aria-hidden="true"
+        >
+          <HeroContent ink={PAPER} date={date} />
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ---------- about: approved text ---------- */
+const ABOUT_TEXT =
+  "I'm a UI/UX and product designer based in Kathmandu. I combine my love for technology with my passion for art and design. With a background in UI/UX, front-end development and computer science, I focus on hands-on work that looks good and works for the people using it. I believe in continuous learning, and I'm always open to a fresh challenge.";
+
+/* Saved for later, not shown on the site yet */
+const STORY = [
+  {
+    big: true,
+    text: "I'm Risan, a designer from Kathmandu who keeps asking how a product feels in the hands of the person using it.",
+  },
+  {
+    text: "After finishing +2 in Computer Science in 2023, I went on to study at KIIT University in Bhubaneswar, where I'm working toward a B.Tech in Computer Science and Engineering. Code taught me how things are built. Design taught me why people use them.",
+  },
+  {
+    text: "Since then I've worked on both sides. As an intern at Article Craft, I designed the website and dashboard for an email scraping tool. I led a team of three to build Polario Photobooth, turned a simple idea into Mixtape, and I now lead development on the VCH app.",
+  },
+  {
+    text: "I like work that gets built and used, and I lean on AI tools to move faster through research. Right now I'm looking for collaborations and internships where design and craft meet.",
+  },
+];
+
+/* ---------- word-by-word scroll reveal pieces ---------- */
+function Word({ children, progress, range }) {
+  const opacity = useTransform(progress, range, [0.15, 1]);
+  return (
+    <motion.span style={{ opacity }} className="mr-[0.28em] inline-block">
+      {children}
+    </motion.span>
+  );
+}
+
+/* Saved for later: reveal for a normal paragraph (not used right now) */
+function Reveal({ text, className }) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 0.85", "end 0.45"],
+  });
+  const words = text.split(" ");
+
+  return (
+    <p ref={ref} className={className}>
+      {words.map((word, i) => {
+        const start = (i / words.length) * 0.8;
+        return (
+          <Word key={i} progress={scrollYProgress} range={[start, start + 0.2]}>
+            {word}
+          </Word>
+        );
+      })}
+    </p>
+  );
+}
+
+/* ---------- pop-in animation (plays once when scrolled to) ---------- */
+const pop = {
+  hidden: { opacity: 0, y: 48, scale: 0.9 },
+  show: (delay = 0) => ({
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { type: "spring", damping: 14, stiffness: 120, delay },
+  }),
+};
+
+/* ---------- skills data (real logos) ---------- */
+const logo = (src) => (
+  <img src={src} alt="" draggable={false} className="h-full w-full select-none object-contain" />
+);
+
+const FramerLogo = (
+  <svg viewBox="0 0 24 24" className="h-full w-full" aria-hidden="true">
+    <path d="M4 0h16v8h-8zM4 8h8l8 8H4zM4 16h8v8z" fill="#000" />
+  </svg>
+);
+
+const InDesignLogo = (
+  <svg viewBox="0 0 128 128" className="h-full w-full" aria-hidden="true">
+    <rect x="4" y="4" width="120" height="120" rx="26" fill="#49021F" />
+    <rect x="4" y="4" width="120" height="120" rx="26" fill="none" stroke="#FF3366" strokeWidth="5" />
+    <text
+      x="64"
+      y="84"
+      textAnchor="middle"
+      fontFamily="Arial, Helvetica, sans-serif"
+      fontWeight="700"
+      fontSize="60"
+      fill="#FF3366"
+    >
+      Id
+    </text>
+  </svg>
+);
+
+const SKILL_GROUPS = [
+  {
+    label: "Tools",
+    items: [
+      { id: "figma", name: "Figma", icon: logo(figma) },
+      { id: "framer", name: "Framer", icon: FramerLogo },
+      { id: "xd", name: "Adobe XD", icon: logo(xd) },
+      { id: "indesign", name: "Adobe InDesign", icon: InDesignLogo },
+      { id: "canva", name: "Canva", icon: logo(canva) },
+      { id: "notion", name: "Notion", icon: logo(notion) },
+      { id: "vscode", name: "VS Code", icon: logo(vscode) },
+      { id: "git", name: "Git", icon: logo(git) },
+      { id: "github", name: "GitHub", icon: logo(github) },
+    ],
+  },
+  {
+    label: "Front-End",
+    items: [
+      { id: "html", name: "HTML", icon: logo(html5) },
+      { id: "css", name: "CSS", icon: logo(css3) },
+      { id: "js", name: "JavaScript", icon: logo(javascript) },
+      { id: "react", name: "React", icon: logo(react) },
+    ],
+  },
+];
+
+/* ---------- one shader that stays behind About, Skills and whatever follows ---------- */
+function ShaderZone({ children }) {
+  return (
+    <div className="relative" style={{ background: "#000" }}>
+      <div className="sticky top-0 z-0 h-screen" aria-hidden="true">
+        <ChromeArcs interactive={false} className="h-full w-full" />
+        <div className="absolute inset-0 bg-black/40" />
+      </div>
+
+      {/* soft fade from the hero gray into the shader, so there is no hard line */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 z-[5] h-[50vh]"
+        aria-hidden="true"
+        style={{
+          background:
+            "linear-gradient(to bottom, #1f1f1f 0%, rgba(31,31,31,0.85) 20%, rgba(31,31,31,0.5) 50%, rgba(31,31,31,0.18) 80%, rgba(31,31,31,0) 100%)",
+        }}
+      />
+
+      <div className="relative z-10 -mt-[100vh]">{children}</div>
+    </div>
+  );
+}
+
+function About() {
+  return (
+    <section
+      id="about"
+      className="relative flex min-h-screen items-center px-6 py-24 md:px-10"
+      style={{ color: PAPER }}
+    >
+      <div className="mx-auto w-full max-w-5xl">
+        <motion.h2
+          variants={pop}
+          custom={0}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.5 }}
+          className="text-6xl font-extrabold leading-none tracking-[-0.05em] md:text-8xl lg:text-9xl"
+        >
+          About
+        </motion.h2>
+        <motion.p
+          variants={pop}
+          custom={0.2}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.3 }}
+          className="mt-8 max-w-3xl text-lg font-medium leading-[1.35] md:mt-10 md:text-2xl"
+        >
+          {ABOUT_TEXT}
+        </motion.p>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- skills (stays pinned) + quote that reveals word by word beneath it ---------- */
+const QUOTE =
+  "I design products and make them look and feel better for real users, not just for mockups.";
+
+const TOP_SPACE = 80; // clearance for the nav pill
+const BOTTOM_SPACE = 104; // empty space at the bottom (keep until told to remove)
+
+function Skills() {
+  const ref = useRef(null);
+  const contentRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end end"],
+  });
+
+  // Pinned frame is as tall as its content needs. If that is taller than the window,
+  // it pins slightly higher so the bottom of the quote (and the bottom space) stays visible.
+  const vh = useViewportHeight();
+  const contentH = useElementHeight(contentRef);
+  const frameH = Math.max(vh, TOP_SPACE + contentH + BOTTOM_SPACE);
+  const stickyTop = Math.min(0, vh - frameH);
+
+  // opening mark joins the first word, closing mark joins the last word
+  const words = QUOTE.split(" ").map((word, i, all) => {
+    if (i === 0) return `\u201C${word}`;
+    if (i === all.length - 1) return `${word}\u201D`;
+    return word;
+  });
+
+  return (
+    <section
+      ref={ref}
+      id="skills"
+      className="relative h-[250vh]"
+      style={{ color: PAPER }}
+    >
+      <div
+        className="sticky flex flex-col items-center justify-center px-6 md:px-10"
+        style={{
+          top: stickyTop,
+          height: frameH,
+          paddingTop: TOP_SPACE,
+          paddingBottom: BOTTOM_SPACE,
+        }}
+      >
+        <div ref={contentRef} className="flex w-full max-w-5xl flex-col items-center">
+          <motion.div
+            variants={pop}
+            custom={0}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.2 }}
+            className="w-full max-w-4xl rounded-3xl border border-white/15 bg-white/5 p-6 backdrop-blur-md md:p-10"
+          >
+            <h2 className="mb-10 text-center text-4xl font-extrabold leading-none tracking-[-0.04em] md:mb-12 md:text-6xl">
+              Skills
+            </h2>
+            <DockTabs groups={SKILL_GROUPS} />
+          </motion.div>
+
+          <blockquote className="mt-12 w-full text-center text-2xl font-semibold leading-[1.3] tracking-tight md:mt-16 md:text-4xl">
+            <span className="sr-only">{`\u201C${QUOTE}\u201D`}</span>
+            <span aria-hidden="true">
+              {words.map((word, i) => {
+                const start = (i / words.length) * 0.7;
+                return (
+                  <Word key={i} progress={scrollYProgress} range={[start, start + 0.12]}>
+                    {word}
+                  </Word>
+                );
+              })}
+            </span>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function App() {
+  return (
+    <main className="antialiased" style={{ fontFamily: "'Montserrat', sans-serif" }}>
+      <AnimatedNavFramer />
+      <Hero />
+      <ShaderZone>
+        <About />
+        <Skills />
+        {/* bottom space: keep until told to remove */}
+        <div className="h-[30vh]" aria-hidden="true" />
+      </ShaderZone>
+    </main>
+  );
+}
