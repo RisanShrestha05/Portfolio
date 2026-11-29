@@ -4,6 +4,8 @@ import { Signature } from "@/components/ui/signature";
 import { AnimatedNavFramer } from "@/components/ui/navigation-menu";
 import { ChromeArcs } from "@/components/ui/chrome-arcs";
 import { DockTabs } from "@/components/ui/dock-tabs";
+import { ProjectsTabs } from "@/components/ui/projects-tabs";
+import { FloatingPathsBackground } from "@/components/ui/floating-paths";
 import figma from "devicon/icons/figma/figma-original.svg";
 import xd from "devicon/icons/xd/xd-original.svg";
 import canva from "devicon/icons/canva/canva-original.svg";
@@ -287,13 +289,28 @@ const SKILL_GROUPS = [
   },
 ];
 
-/* ---------- one shader that stays behind About, Skills and whatever follows ---------- */
+/* ---------- one shader + floating paths that stay behind About, Skills and Projects ---------- */
 function ShaderZone({ children }) {
   return (
     <div className="relative" style={{ background: "#000" }}>
       <div className="sticky top-0 z-0 h-screen" aria-hidden="true">
         <ChromeArcs interactive={false} className="h-full w-full" />
         <div className="absolute inset-0 bg-black/40" />
+
+        {/* floating paths: always there, one layer flowing each way, no section edges */}
+        <FloatingPathsBackground
+          position={1}
+          className="absolute inset-0"
+          opacity={0.2}
+          colorClassName="text-white"
+        />
+        <FloatingPathsBackground
+          position={-1}
+          flip
+          className="absolute inset-0"
+          opacity={0.2}
+          colorClassName="text-white"
+        />
       </div>
 
       {/* soft fade from the hero gray into the shader, so there is no hard line */}
@@ -423,6 +440,73 @@ function Skills() {
   );
 }
 
+/* ---------- projects: tabs with a description on the left and the project on the right ---------- */
+const DEV_PROJECTS = [
+  {
+    value: "photobooth",
+    label: "Polario Photobooth",
+    content: {
+      role: "Team Leader, UI Designer",
+      title: "Polario Photobooth",
+      description:
+        "An online photobooth where users pick a polaroid layout, take photos, customize them and download polaroid-style outputs. I led a team of 3, designed the flow and interface in Figma, and helped build the front end.",
+      linkText: "View on GitHub",
+      href: "https://github.com/RisanShrestha05/Polario-Photobooth",
+      image: null, // add an image path here later, e.g. "/polario.png" (file goes in public/)
+    },
+  },
+  {
+    value: "mixtape",
+    label: "Mixtape",
+    content: {
+      role: "Designer, Developer",
+      title: "Mixtape",
+      description:
+        "A platform to pick songs, leave a note and share a link. The recipient opens it to read the note and play the songs.",
+      linkText: "View on GitHub",
+      href: "https://github.com/RisanShrestha05/Mixtape",
+      image: null,
+    },
+  },
+  {
+    value: "vch",
+    label: "VCH App",
+    content: {
+      role: "CE Lead (in development)",
+      title: "VCH App",
+      description:
+        "A simulation app for the VCH framework, currently in development. I lead its development.",
+      linkText: "View on GitHub",
+      href: "https://github.com/VCH-Team/VCH-App",
+      image: null,
+    },
+  },
+];
+
+function Projects() {
+  return (
+    <section
+      id="projects"
+      className="relative px-6 py-24 md:px-10 md:py-32"
+      style={{ color: PAPER }}
+    >
+      <div className="mx-auto w-full max-w-6xl">
+        <motion.h2
+          variants={pop}
+          custom={0}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.5 }}
+          className="text-6xl font-extrabold leading-none tracking-[-0.05em] md:text-8xl lg:text-9xl"
+        >
+          Projects
+        </motion.h2>
+        <ProjectsTabs subheading="Dev Projects" tabs={DEV_PROJECTS} />
+      </div>
+    </section>
+  );
+}
+
 export default function App() {
   return (
     <main className="antialiased" style={{ fontFamily: "'Montserrat', sans-serif" }}>
@@ -431,6 +515,7 @@ export default function App() {
       <ShaderZone>
         <About />
         <Skills />
+        <Projects />
         {/* bottom space: keep until told to remove */}
         <div className="h-[30vh]" aria-hidden="true" />
       </ShaderZone>
