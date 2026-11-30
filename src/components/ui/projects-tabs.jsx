@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { ProjectHeading } from "@/components/ui/project-heading";
 
 /**
  * tabs: [{ value, label, content: { role, title, description, image? } }]
@@ -24,19 +25,14 @@ export function ProjectsTabs({ subheading, tabs }) {
   };
 
   return (
-    <div className="mt-8 md:mt-10">
-      <p className="text-center text-xl font-semibold tracking-tight md:text-2xl">
-        <span aria-hidden="true" className="mr-2 font-mono">
-          {"</>"}
-        </span>
-        {subheading}
-      </p>
+    <div>
+      <ProjectHeading mark="</>">{subheading}</ProjectHeading>
 
       <div
         role="tablist"
         aria-label={subheading}
         onKeyDown={onKeyDown}
-        className="mt-6 flex flex-wrap justify-center gap-2 md:gap-3"
+        className="mt-8 flex flex-wrap justify-center gap-2 md:mt-10 md:gap-3"
       >
         {tabs.map((tab) => {
           const selected = tab.value === active;
@@ -76,11 +72,11 @@ export function ProjectsTabs({ subheading, tabs }) {
             className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14"
           >
             {/* left: brief description */}
-            <div className="flex flex-col items-start gap-5">
+            <div className="flex flex-col items-start gap-4">
               <p className="text-[14px] font-medium text-[#e6e6e6]/70">{current.content.role}</p>
-              <h3 className="text-4xl font-extrabold leading-none tracking-[-0.04em] md:text-6xl">
+              <h4 className="text-2xl font-semibold tracking-tight md:text-4xl">
                 {current.content.title}
-              </h3>
+              </h4>
               <p className="max-w-[48ch] text-lg leading-relaxed md:text-xl">
                 {current.content.description}
               </p>
@@ -95,7 +91,7 @@ export function ProjectsTabs({ subheading, tabs }) {
               />
             ) : (
               <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-white/10 bg-black/40 p-6 text-center text-[#e6e6e6]">
-                <span className="text-2xl font-extrabold tracking-tight md:text-4xl">
+                <span className="text-xl font-semibold tracking-tight md:text-2xl">
                   {current.content.title}
                 </span>
                 <span className="text-[14px] text-[#e6e6e6]/60">Project preview goes here</span>

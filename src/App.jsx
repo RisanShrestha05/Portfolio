@@ -5,6 +5,8 @@ import { AnimatedNavFramer } from "@/components/ui/navigation-menu";
 import { ChromeArcs } from "@/components/ui/chrome-arcs";
 import { DockTabs } from "@/components/ui/dock-tabs";
 import { ProjectsTabs } from "@/components/ui/projects-tabs";
+import { UxProjects } from "@/components/ui/ui-ux-projects";
+import { EmailDesigns } from "@/components/ui/email-designs";
 import { FloatingPathsBackground } from "@/components/ui/floating-paths";
 import figma from "devicon/icons/figma/figma-original.svg";
 import xd from "devicon/icons/xd/xd-original.svg";
@@ -483,25 +485,56 @@ const DEV_PROJECTS = [
   },
 ];
 
+/* ---------- UI/UX projects: stacked one under the other inside one box, info left, image right ---------- */
+const UX_PROJECTS = [
+  {
+    value: "ivory-elm",
+    role: "UI Designer",
+    title: "Ivory & Elm",
+    description: "A website UI designed for an interior design brand.",
+    image: null, // add an image path here later, e.g. "/ivory-elm.png" (file goes in public/)
+  },
+  {
+    value: "email-scraper",
+    role: "UI Designer, Intern at Article Craft Pvt Ltd",
+    title: "Email Scraper Website and Dashboard",
+    description:
+      "The website and dashboard UI for an email scraping tool, designed during my internship at Article Craft.",
+    image: null,
+  },
+  {
+    value: "trails-nepal",
+    role: "UI Designer",
+    title: "TrailsNepal",
+    description:
+      "A website UI built around the Himalayas, with a full-screen mountain hero, an About Us section and an Explore Us section featuring the peaks.",
+    image: null, // export from Figma, save as public/trails-nepal.png, then use "/trails-nepal.png"
+  },
+];
+
+/* ---------- email marketing designs: 5 across, each at its full natural length ---------- */
+/* Image paths start at the site root: files in public/emails/ are used as "/emails/..." (not "/public/emails/...") */
+const EMAIL_DESIGNS = [
+  { value: "email-1", title: "Email design 1", image: "/emails/email-1.png" },
+  { value: "email-2", title: "Email design 2", image: "/emails/email-2.png" },
+  { value: "email-3", title: "Email design 3", image: "/emails/email-3.png" },
+  { value: "email-4", title: "Email design 4", image: "/emails/email-4.png" },
+  { value: "email-5", title: "Email design 5", image: "/emails/email-5.png" },
+];
+
+/* The three headings below are the section's titles, so there is no separate "Projects" title */
 function Projects() {
   return (
     <section
       id="projects"
+      aria-label="Projects"
       className="relative px-6 py-24 md:px-10 md:py-32"
       style={{ color: PAPER }}
     >
       <div className="mx-auto w-full max-w-6xl">
-        <motion.h2
-          variants={pop}
-          custom={0}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.5 }}
-          className="text-6xl font-extrabold leading-none tracking-[-0.05em] md:text-8xl lg:text-9xl"
-        >
-          Projects
-        </motion.h2>
         <ProjectsTabs subheading="Dev Projects" tabs={DEV_PROJECTS} />
+        <UxProjects subheading="UI/UX Projects" projects={UX_PROJECTS} />
+        <EmailDesigns subheading="Email Marketing Designs" designs={EMAIL_DESIGNS} />
       </div>
     </section>
   );
