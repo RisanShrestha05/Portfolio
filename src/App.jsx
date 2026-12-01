@@ -7,8 +7,8 @@ import { DockTabs } from "@/components/ui/dock-tabs";
 import { ProjectsTabs } from "@/components/projects/projects-tabs";
 import { UxProjects } from "@/components/projects/ui-ux-projects";
 import { EmailDesigns } from "@/components/projects/email-designs";
-import { ScrollHighlightList } from "@/components/ui/scroll-highlight-list";
 import { FloatingPathsBackground } from "@/components/ui/floating-paths";
+import { CtaButton } from "@/components/ui/cta-button";
 import figma from "devicon/icons/figma/figma-original.svg";
 import xd from "devicon/icons/xd/xd-original.svg";
 import canva from "devicon/icons/canva/canva-original.svg";
@@ -455,7 +455,7 @@ const DEV_PROJECTS = [
         "An online photobooth where users pick a polaroid layout, take photos, customize them and download polaroid-style outputs. I led a team of 3, designed the flow and interface in Figma, and helped build the front end.",
       linkText: "View on GitHub",
       href: "https://github.com/RisanShrestha05/Polario-Photobooth",
-      image: null, // add an image path here later, e.g. "/dev-projects/polario.png" (file goes in public/dev-projects/)
+      image: "/dev-projects/polario.png",
     },
   },
   {
@@ -468,7 +468,7 @@ const DEV_PROJECTS = [
         "A platform to pick songs, leave a note and share a link. The recipient opens it to read the note and play the songs.",
       linkText: "View on GitHub",
       href: "https://github.com/RisanShrestha05/Mixtape",
-      image: null,
+      image: "/dev-projects/mixtape.png",
     },
   },
   {
@@ -481,7 +481,7 @@ const DEV_PROJECTS = [
         "A simulation app for the VCH framework, currently in development. I lead its development.",
       linkText: "View on GitHub",
       href: "https://github.com/VCH-Team/VCH-App",
-      image: null,
+      image: "/dev-projects/vch.png",
     },
   },
 ];
@@ -523,16 +523,6 @@ const EMAIL_DESIGNS = [
   { value: "email-5", title: "Email design 5", image: "/emails/email-5.png" },
 ];
 
-/* ---------- what I work on: the scroll-highlight list ---------- */
-const WORK_ITEMS = [
-  "UI/UX design",
-  "Web design",
-  "App design",
-  "Product design",
-  "Email marketing",
-  "Front-end",
-];
-
 /* The three headings below are the section's titles, so there is no separate "Projects" title */
 function Projects() {
   return (
@@ -551,6 +541,72 @@ function Projects() {
   );
 }
 
+function Contact() {
+  return (
+    <section
+      id="contact"
+      aria-label="Contact"
+      className="relative z-10 scroll-mt-24 px-6 py-24 md:scroll-mt-32 md:px-10 md:py-32"
+      style={{ color: PAPER }}
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="mx-auto flex w-full max-w-6xl flex-col gap-12 rounded-3xl bg-[#1E1E1E] p-6 md:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16 lg:p-14"
+      >
+        <h2 className="flex shrink-0 flex-col items-start text-5xl font-extrabold leading-[0.92] tracking-[-0.05em] sm:text-6xl md:text-7xl lg:text-8xl">
+          <motion.span
+            variants={pop}
+            custom={0}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.5 }}
+          >
+            Let&apos;s
+          </motion.span>
+          <motion.span
+            variants={pop}
+            custom={0.1}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.5 }}
+          >
+            Work
+          </motion.span>
+          <motion.span
+            variants={pop}
+            custom={0.2}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.5 }}
+          >
+            Together
+          </motion.span>
+        </h2>
+
+        <motion.div
+          variants={pop}
+          custom={0.25}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.3 }}
+          className="flex max-w-[34ch] flex-col items-start gap-6 text-left lg:items-end lg:text-right"
+        >
+          <p className="text-lg leading-relaxed text-[#e6e6e6]/80 md:text-xl">
+            I&apos;m confident that my creativity and curiosity would make me a valuable addition to your team.
+          </p>
+          <CtaButton
+            label="Get in Touch"
+            onClick={() => window.open(LINKEDIN, "_blank", "noopener,noreferrer")}
+          />
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+}
+
 export default function App() {
   return (
     <main className="antialiased" style={{ fontFamily: "'Montserrat', sans-serif" }}>
@@ -560,10 +616,7 @@ export default function App() {
         <About />
         <Skills />
         <Projects />
-        <ScrollHighlightList
-          lead="I may be new to this, but I'm confident in working on"
-          items={WORK_ITEMS}
-        />
+        <Contact />
         {/* bottom space: keep until told to remove */}
         <div className="h-[30vh]" aria-hidden="true" />
       </ShaderZone>
