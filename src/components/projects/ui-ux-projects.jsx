@@ -11,7 +11,7 @@ import { ProjectHeading } from "@/components/ui/project-heading";
  */
 export function UxProjects({ subheading, projects }) {
   return (
-    <div className="mt-24 md:mt-36">
+    <div className="mt-24 md:mt-32">
       <ProjectHeading>{subheading}</ProjectHeading>
 
       <motion.div
@@ -46,10 +46,10 @@ export function UxProjects({ subheading, projects }) {
               <img
                 src={project.image}
                 alt={`${project.title} preview`}
-                className="w-full rounded-2xl object-cover"
+                className="w-full object-cover"
               />
             ) : (
-              <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 rounded-2xl bg-[#2a2a2a] p-6 text-center text-[#e6e6e6]">
+              <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-[#2a2a2a] p-6 text-center text-[#e6e6e6]">
                 <span className="text-xl font-semibold tracking-tight md:text-2xl">
                   {project.title}
                 </span>

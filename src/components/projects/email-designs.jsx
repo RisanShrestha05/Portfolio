@@ -11,7 +11,7 @@ import { ProjectHeading } from "@/components/ui/project-heading";
  */
 export function EmailDesigns({ subheading, designs }) {
   return (
-    <div className="mt-24 md:mt-36">
+    <div className="mt-24 md:mt-32">
       <ProjectHeading>{subheading}</ProjectHeading>
 
       <div className="mt-10 grid grid-cols-2 items-start gap-2 sm:grid-cols-3 md:mt-14 md:gap-3 lg:grid-cols-5">

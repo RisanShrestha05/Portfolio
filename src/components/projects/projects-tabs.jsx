@@ -32,7 +32,7 @@ export function ProjectsTabs({ subheading, tabs }) {
         role="tablist"
         aria-label={subheading}
         onKeyDown={onKeyDown}
-        className="mt-8 flex flex-wrap justify-center gap-2 md:mt-10 md:gap-3"
+        className="mt-10 flex flex-wrap justify-center gap-2 md:mt-14 md:gap-3"
       >
         {tabs.map((tab) => {
           const selected = tab.value === active;
@@ -87,10 +87,10 @@ export function ProjectsTabs({ subheading, tabs }) {
               <img
                 src={current.content.image}
                 alt={`${current.content.title} preview`}
-                className="w-full rounded-2xl object-cover"
+                className="w-full object-cover"
               />
             ) : (
-              <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-white/10 bg-black/40 p-6 text-center text-[#e6e6e6]">
+              <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 border border-white/10 bg-black/40 p-6 text-center text-[#e6e6e6]">
                 <span className="text-xl font-semibold tracking-tight md:text-2xl">
                   {current.content.title}
                 </span>

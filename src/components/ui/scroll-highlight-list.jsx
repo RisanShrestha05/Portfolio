@@ -28,7 +28,10 @@ function Item({ text, index, count, progress }) {
  * A pinned frame: "lead" stays still while the list scrolls past it, one item at a time.
  * The item in the middle is white, the others fade to a lighter shade.
  */
-export function ScrollHighlightList({ lead = "I work on", items }) {
+export function ScrollHighlightList({
+  lead = "I may be new to this, but I'm confident in working on",
+  items,
+}) {
   const ref = useRef(null);
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -39,14 +42,14 @@ export function ScrollHighlightList({ lead = "I work on", items }) {
   const y = useTransform(scrollYProgress, [0, 1], ["0em", `${-(count - 1) * LINE}em`]);
   const sentence = `${lead} ${items.join(", ")}.`;
   const textStyle =
-    "text-2xl font-semibold tracking-[-0.02em] sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl";
+    "text-2xl font-semibold tracking-[-0.02em] sm:text-3xl md:text-3xl lg:text-4xl xl:text-5xl";
 
   // reduced motion: a plain, static list
   if (reduceMotion) {
     return (
       <section
         aria-label={lead}
-        className="px-6 py-24 md:px-10"
+        className="px-6 py-24 md:px-10 md:py-32"
         style={{ color: "#e6e6e6" }}
       >
         <div className={`mx-auto max-w-5xl leading-tight ${textStyle}`}>
@@ -65,7 +68,7 @@ export function ScrollHighlightList({ lead = "I work on", items }) {
     <section
       ref={ref}
       aria-label={lead}
-      className="relative h-[400vh]"
+      className="pointer-events-none relative -mt-[18vh] h-[400vh] md:-mt-[26vh]"
       style={{ color: "#e6e6e6" }}
     >
       <p className="sr-only">{sentence}</p>
@@ -75,17 +78,17 @@ export function ScrollHighlightList({ lead = "I work on", items }) {
         className="sticky top-0 flex h-screen items-center justify-center px-6 md:px-10"
       >
         <div
-          className={`flex max-w-full flex-col items-center gap-1 md:flex-row md:gap-5 ${textStyle}`}
+          className={`flex w-full max-w-6xl flex-col items-center justify-center gap-3 md:flex-row md:items-end md:gap-4 ${textStyle}`}
         >
           <span
-            className="block whitespace-nowrap"
-            style={{ height: `${LINE}em`, lineHeight: `${LINE}em` }}
+            className="block text-balance text-center md:max-w-[30ch] md:text-right"
+            style={{ lineHeight: `${LINE}` }}
           >
             {lead}
           </span>
 
-          {/* the window: one line tall, the list slides through it */}
-          <div className="relative text-center md:text-left" style={{ height: `${LINE}em` }}>
+          {/* the window: one line tall on md+ (3 lines clipped on mobile so scrolling items stay clear of the lead text) */}
+          <div className="relative h-[3.6em] shrink-0 overflow-hidden pt-[1.2em] text-center md:h-[1.2em] md:overflow-visible md:pt-0 md:text-left">
             <motion.ul style={{ y }}>
               {items.map((text, i) => (
                 <Item key={text} text={text} index={i} count={count} progress={scrollYProgress} />

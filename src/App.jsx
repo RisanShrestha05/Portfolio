@@ -335,7 +335,7 @@ function About() {
   return (
     <section
       id="about"
-      className="relative flex min-h-screen items-center px-6 py-24 md:px-10"
+      className="relative flex min-h-screen items-center px-6 py-24 md:px-10 md:py-32"
       style={{ color: PAPER }}
     >
       <div className="mx-auto w-full max-w-5xl">
@@ -539,7 +539,7 @@ function Projects() {
     <section
       id="projects"
       aria-label="Projects"
-      className="relative px-6 py-24 md:px-10 md:py-32"
+      className="relative z-10 px-6 pt-24 pb-0 md:px-10 md:pt-32 md:pb-0"
       style={{ color: PAPER }}
     >
       <div className="mx-auto w-full max-w-6xl">
@@ -560,7 +560,10 @@ export default function App() {
         <About />
         <Skills />
         <Projects />
-        <ScrollHighlightList lead="I work on" items={WORK_ITEMS} />
+        <ScrollHighlightList
+          lead="I may be new to this, but I'm confident in working on"
+          items={WORK_ITEMS}
+        />
         {/* bottom space: keep until told to remove */}
         <div className="h-[30vh]" aria-hidden="true" />
       </ShaderZone>
