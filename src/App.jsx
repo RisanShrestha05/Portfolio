@@ -4,9 +4,10 @@ import { Signature } from "@/components/ui/signature";
 import { AnimatedNavFramer } from "@/components/ui/navigation-menu";
 import { ChromeArcs } from "@/components/ui/chrome-arcs";
 import { DockTabs } from "@/components/ui/dock-tabs";
-import { ProjectsTabs } from "@/components/ui/projects-tabs";
-import { UxProjects } from "@/components/ui/ui-ux-projects";
-import { EmailDesigns } from "@/components/ui/email-designs";
+import { ProjectsTabs } from "@/components/projects/projects-tabs";
+import { UxProjects } from "@/components/projects/ui-ux-projects";
+import { EmailDesigns } from "@/components/projects/email-designs";
+import { ScrollHighlightList } from "@/components/ui/scroll-highlight-list";
 import { FloatingPathsBackground } from "@/components/ui/floating-paths";
 import figma from "devicon/icons/figma/figma-original.svg";
 import xd from "devicon/icons/xd/xd-original.svg";
@@ -291,7 +292,7 @@ const SKILL_GROUPS = [
   },
 ];
 
-/* ---------- one shader + floating paths that stay behind About, Skills and Projects ---------- */
+/* ---------- one shader + floating paths that stay behind About, Skills, Projects and the list below ---------- */
 function ShaderZone({ children }) {
   return (
     <div className="relative" style={{ background: "#000" }}>
@@ -454,7 +455,7 @@ const DEV_PROJECTS = [
         "An online photobooth where users pick a polaroid layout, take photos, customize them and download polaroid-style outputs. I led a team of 3, designed the flow and interface in Figma, and helped build the front end.",
       linkText: "View on GitHub",
       href: "https://github.com/RisanShrestha05/Polario-Photobooth",
-      image: null, // add an image path here later, e.g. "/polario.png" (file goes in public/)
+      image: null, // add an image path here later, e.g. "/dev-projects/polario.png" (file goes in public/dev-projects/)
     },
   },
   {
@@ -492,7 +493,7 @@ const UX_PROJECTS = [
     role: "UI Designer",
     title: "Ivory & Elm",
     description: "A website UI designed for an interior design brand.",
-    image: null, // add an image path here later, e.g. "/ivory-elm.png" (file goes in public/)
+    image: "/ui-ux-projects/Ivory&Elm.png",
   },
   {
     value: "email-scraper",
@@ -500,7 +501,7 @@ const UX_PROJECTS = [
     title: "Email Scraper Website and Dashboard",
     description:
       "The website and dashboard UI for an email scraping tool, designed during my internship at Article Craft.",
-    image: null,
+    image: "/ui-ux-projects/Email Scraper.png",
   },
   {
     value: "trails-nepal",
@@ -508,7 +509,7 @@ const UX_PROJECTS = [
     title: "TrailsNepal",
     description:
       "A website UI built around the Himalayas, with a full-screen mountain hero, an About Us section and an Explore Us section featuring the peaks.",
-    image: null, // export from Figma, save as public/trails-nepal.png, then use "/trails-nepal.png"
+    image: "/ui-ux-projects/TrailsNepal.png",
   },
 ];
 
@@ -520,6 +521,16 @@ const EMAIL_DESIGNS = [
   { value: "email-3", title: "Email design 3", image: "/emails/email-3.png" },
   { value: "email-4", title: "Email design 4", image: "/emails/email-4.png" },
   { value: "email-5", title: "Email design 5", image: "/emails/email-5.png" },
+];
+
+/* ---------- what I work on: the scroll-highlight list ---------- */
+const WORK_ITEMS = [
+  "UI/UX design",
+  "Web design",
+  "App design",
+  "Product design",
+  "Email marketing",
+  "Front-end",
 ];
 
 /* The three headings below are the section's titles, so there is no separate "Projects" title */
@@ -549,6 +560,7 @@ export default function App() {
         <About />
         <Skills />
         <Projects />
+        <ScrollHighlightList lead="I work on" items={WORK_ITEMS} />
         {/* bottom space: keep until told to remove */}
         <div className="h-[30vh]" aria-hidden="true" />
       </ShaderZone>
