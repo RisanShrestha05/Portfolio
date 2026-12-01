@@ -9,6 +9,7 @@ import { UxProjects } from "@/components/projects/ui-ux-projects";
 import { EmailDesigns } from "@/components/projects/email-designs";
 import { FloatingPathsBackground } from "@/components/ui/floating-paths";
 import { CtaButton } from "@/components/ui/cta-button";
+import { WordmarkRevealFooter } from "@/components/ui/wordmark-reveal-footer";
 import figma from "devicon/icons/figma/figma-original.svg";
 import xd from "devicon/icons/xd/xd-original.svg";
 import canva from "devicon/icons/canva/canva-original.svg";
@@ -22,6 +23,9 @@ import javascript from "devicon/icons/javascript/javascript-original.svg";
 import react from "devicon/icons/react/react-original.svg";
 
 const LINKEDIN = "https://www.linkedin.com/in/risan-shrestha-1a3755404/";
+const GITHUB = "https://github.com/RisanShrestha05";
+const INSTAGRAM = "https://www.instagram.com/fordnblululu/";
+const EMAIL = "risanshrestha@gmail.com";
 const INK = "#1f1f1f";
 const PAPER = "#e6e6e6";
 const RED = "#e5262b";
@@ -546,7 +550,7 @@ function Contact() {
     <section
       id="contact"
       aria-label="Contact"
-      className="relative z-10 scroll-mt-24 px-6 py-24 md:scroll-mt-32 md:px-10 md:py-32"
+      className="relative z-10 scroll-mt-24 px-6 pt-24 pb-12 md:scroll-mt-32 md:px-10 md:pt-32 md:pb-16"
       style={{ color: PAPER }}
     >
       <motion.div
@@ -607,6 +611,73 @@ function Contact() {
   );
 }
 
+const FOOTER_NAV = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
+];
+
+const FOOTER_SOCIALS = [
+  {
+    label: "Instagram",
+    href: INSTAGRAM,
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+      </svg>
+    ),
+  },
+  {
+    label: "LinkedIn",
+    href: LINKEDIN,
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+        <rect width="4" height="12" x="2" y="9" />
+        <circle cx="4" cy="4" r="2" />
+      </svg>
+    ),
+  },
+  {
+    label: "GitHub",
+    href: GITHUB,
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+        <path d="M9 18c-4.51 2-5-2-7-2" />
+      </svg>
+    ),
+  },
+];
+
 export default function App() {
   return (
     <main className="antialiased" style={{ fontFamily: "'Montserrat', sans-serif" }}>
@@ -617,8 +688,26 @@ export default function App() {
         <Skills />
         <Projects />
         <Contact />
-        {/* bottom space: keep until told to remove */}
-        <div className="h-[30vh]" aria-hidden="true" />
+        <WordmarkRevealFooter
+          wordmark="RISAN"
+          brand={{
+            name: "Risan Shrestha",
+            blurb: "Don't forget to reach out.",
+          }}
+          cta={{
+            label: "Get in Touch",
+            onClick: () => {
+              window.location.href = `mailto:${EMAIL}`;
+            },
+          }}
+          navLinks={FOOTER_NAV}
+          reachOut={{
+            label: "Reach out",
+            email: EMAIL,
+            socials: FOOTER_SOCIALS,
+          }}
+          offices={[{ city: "Kathmandu", timeZone: "Asia/Kathmandu" }]}
+        />
       </ShaderZone>
     </main>
   );
