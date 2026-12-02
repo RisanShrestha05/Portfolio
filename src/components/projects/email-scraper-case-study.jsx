@@ -4,8 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 
 /* ------------------------------------------------------------------
    CONTENT: edit the text here, the layout below never needs to change.
-   Image files live in public/ui-ux-projects/ and are used as
-   "/ui-ux-projects/..." (not "/public/...").
+   Uses separate Website and Dashboard image assets.
 ------------------------------------------------------------------- */
 const CASE = {
   title: "Email Scraper",
@@ -14,11 +13,9 @@ const CASE = {
   tools: "Figma",
   duration: "4 weeks",
 
-  images: {
-    hero: "/ui-ux-projects/Email Scraper.png",
-    website: "/ui-ux-projects/Email Scraper.png",
-    dashboard: "/ui-ux-projects/dashboard.png",
-  },
+  // Separate images for Website and Dashboard
+  websiteImage: "/ui-ux-projects/Email Scraper.png",
+  dashboardImage: "/ui-ux-projects/dashboard.png",
 
   description: [
     "Email Scraper is a lead-generation tool designed during my internship at Article Craft Pvt Ltd. The project covered two connected surfaces: a marketing website to explain the product and a web dashboard where users run and manage scrapes.",
@@ -132,7 +129,7 @@ export function EmailScraperCaseStudy({ onBack }) {
       {/* hero */}
       <header className="relative flex h-[70vh] min-h-[420px] items-center justify-center overflow-hidden border-b border-white/10">
         <img
-          src={CASE.images.hero}
+          src={CASE.websiteImage}
           alt=""
           aria-hidden="true"
           className="absolute inset-0 h-full w-full object-cover object-top"
@@ -237,17 +234,17 @@ export function EmailScraperCaseStudy({ onBack }) {
       <Section title="Website & dashboard" center>
         <div className="grid gap-6 md:grid-cols-2 md:gap-8">
           <Frame
-            src={CASE.images.website}
+            src={CASE.websiteImage}
             label="Website"
             badge="Landing page"
             objectPosition="50% 0%"
             caption="Public landing page introducing the tool and its workflow."
           />
           <Frame
-            src={CASE.images.dashboard}
+            src={CASE.dashboardImage}
             label="Dashboard"
             badge="Web app"
-            objectPosition="50% 0%"
+            objectPosition="50% 100%"
             caption="Workspace for running scrapes, filtering results, and exporting."
           />
         </div>
@@ -266,7 +263,7 @@ export function EmailScraperCaseStudy({ onBack }) {
           {CASE.challenges.map((item, idx) => (
             <article
               key={item.title}
-              className="flex flex-col justify-between gap-5 border border-white/10 bg-[#1E1E1E] p-6 md:p-8"
+              className="flex flex-col justify-between gap-5 rounded-3xl border border-white/10 bg-[#1E1E1E] p-6 md:p-8"
             >
               <div>
                 <span className="text-xs font-semibold uppercase tracking-widest text-[#e6e6e6]/45">
@@ -297,7 +294,7 @@ export function EmailScraperCaseStudy({ onBack }) {
           {CASE.learned.map((point, idx) => (
             <div
               key={point}
-              className="flex gap-4 border border-white/10 bg-[#1E1E1E] p-6"
+              className="flex gap-4 rounded-2xl border border-white/10 bg-[#1E1E1E] p-6"
             >
               <span className="text-sm font-bold tabular-nums text-[#e6e6e6]/45">
                 0{idx + 1}
