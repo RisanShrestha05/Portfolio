@@ -7,6 +7,8 @@ This includes every project I have worked on or have assisted in building and de
 # UI components
 21st dev (https://21st.dev/)
 
+# Reference
+Pinterest
 
 
 ## Notes

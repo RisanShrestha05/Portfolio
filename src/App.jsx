@@ -10,6 +10,8 @@ import { EmailDesigns } from "@/components/projects/email-designs";
 import { FloatingPathsBackground } from "@/components/ui/floating-paths";
 import { CtaButton } from "@/components/ui/cta-button";
 import { WordmarkRevealFooter } from "@/components/ui/wordmark-reveal-footer";
+import { IvoryAndElmCaseStudy } from "@/components/projects/ivory-elm-case-study";
+import { EmailScraperCaseStudy } from "@/components/projects/email-scraper-case-study";
 import figma from "devicon/icons/figma/figma-original.svg";
 import xd from "devicon/icons/xd/xd-original.svg";
 import canva from "devicon/icons/canva/canva-original.svg";
@@ -497,6 +499,8 @@ const UX_PROJECTS = [
     role: "UI Designer",
     title: "Ivory & Elm",
     description: "A website UI designed for an interior design brand.",
+    tags: ["Figma", "Prototyping", "Wireframe", "User Interface"],
+    caseStudy: "ivory-elm",
     image: "/ui-ux-projects/Ivory&Elm.png",
   },
   {
@@ -505,6 +509,8 @@ const UX_PROJECTS = [
     title: "Email Scraper Website and Dashboard",
     description:
       "The website and dashboard UI for an email scraping tool, designed during my internship at Article Craft.",
+    tags: ["Figma", "Prototyping", "Wireframe", "User Interface", "Team Collaboration"],
+    caseStudy: "email-scraper",
     image: "/ui-ux-projects/Email Scraper.png",
   },
   {
@@ -513,6 +519,7 @@ const UX_PROJECTS = [
     title: "TrailsNepal",
     description:
       "A website UI built around the Himalayas, with a full-screen mountain hero, an About Us section and an Explore Us section featuring the peaks.",
+    tags: ["Figma", "Prototyping", "Wireframe", "User Interface", "Scroll Animation"],
     image: "/ui-ux-projects/TrailsNepal.png",
   },
 ];
@@ -528,7 +535,7 @@ const EMAIL_DESIGNS = [
 ];
 
 /* The three headings below are the section's titles, so there is no separate "Projects" title */
-function Projects() {
+function Projects({ onOpenCaseStudy }) {
   return (
     <section
       id="projects"
@@ -538,7 +545,11 @@ function Projects() {
     >
       <div className="mx-auto w-full max-w-6xl">
         <ProjectsTabs subheading="Dev Projects" tabs={DEV_PROJECTS} />
-        <UxProjects subheading="UI/UX Projects" projects={UX_PROJECTS} />
+        <UxProjects
+          subheading="UI/UX Projects"
+          projects={UX_PROJECTS}
+          onOpenCaseStudy={onOpenCaseStudy}
+        />
         <EmailDesigns subheading="Email Marketing Designs" designs={EMAIL_DESIGNS} />
       </div>
     </section>
@@ -679,6 +690,53 @@ const FOOTER_SOCIALS = [
 ];
 
 export default function App() {
+  const [hash, setHash] = useState(() =>
+    typeof window !== "undefined" ? window.location.hash : "",
+  );
+
+  useEffect(() => {
+    const onHashChange = () => setHash(window.location.hash);
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  const caseStudy =
+    hash === "#case-study/ivory-elm"
+      ? "ivory-elm"
+      : hash === "#case-study/email-scraper"
+        ? "email-scraper"
+        : null;
+
+  useEffect(() => {
+    if (caseStudy) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else if (hash === "#projects") {
+      requestAnimationFrame(() => {
+        document.getElementById("projects")?.scrollIntoView({ behavior: "instant" });
+      });
+    }
+  }, [caseStudy, hash]);
+
+  if (caseStudy === "ivory-elm") {
+    return (
+      <IvoryAndElmCaseStudy
+        onBack={() => {
+          window.location.hash = "#projects";
+        }}
+      />
+    );
+  }
+
+  if (caseStudy === "email-scraper") {
+    return (
+      <EmailScraperCaseStudy
+        onBack={() => {
+          window.location.hash = "#projects";
+        }}
+      />
+    );
+  }
+
   return (
     <main className="antialiased" style={{ fontFamily: "'Montserrat', sans-serif" }}>
       <AnimatedNavFramer />
@@ -686,7 +744,11 @@ export default function App() {
       <ShaderZone>
         <About />
         <Skills />
-        <Projects />
+        <Projects
+          onOpenCaseStudy={(slug) => {
+            window.location.hash = `#case-study/${slug}`;
+          }}
+        />
         <Contact />
         <WordmarkRevealFooter
           wordmark="RISAN"
