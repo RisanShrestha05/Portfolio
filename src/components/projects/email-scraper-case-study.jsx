@@ -263,7 +263,7 @@ export function EmailScraperCaseStudy({ onBack }) {
           {CASE.challenges.map((item, idx) => (
             <article
               key={item.title}
-              className="flex flex-col justify-between gap-5 rounded-3xl border border-white/10 bg-[#1E1E1E] p-6 md:p-8"
+              className="flex flex-col justify-between gap-5 border border-white/10 bg-[#1E1E1E] p-6 md:p-8"
             >
               <div>
                 <span className="text-xs font-semibold uppercase tracking-widest text-[#e6e6e6]/45">
@@ -294,7 +294,7 @@ export function EmailScraperCaseStudy({ onBack }) {
           {CASE.learned.map((point, idx) => (
             <div
               key={point}
-              className="flex gap-4 rounded-2xl border border-white/10 bg-[#1E1E1E] p-6"
+              className="flex gap-4 border border-white/10 bg-[#1E1E1E] p-6"
             >
               <span className="text-sm font-bold tabular-nums text-[#e6e6e6]/45">
                 0{idx + 1}
