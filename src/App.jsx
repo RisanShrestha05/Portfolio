@@ -7,6 +7,7 @@ import { DockTabs } from "@/components/ui/dock-tabs";
 import { ProjectsTabs } from "@/components/projects/projects-tabs";
 import { UxProjects } from "@/components/projects/ui-ux-projects";
 import { EmailDesigns } from "@/components/projects/email-designs";
+import { SideQuests } from "@/components/projects/side-quests";
 import { FloatingPathsBackground } from "@/components/ui/floating-paths";
 import { CtaButton } from "@/components/ui/cta-button";
 import { WordmarkRevealFooter } from "@/components/ui/wordmark-reveal-footer";
@@ -534,7 +535,7 @@ const EMAIL_DESIGNS = [
   { value: "email-5", title: "Email design 5", image: "/emails/email-5.png" },
 ];
 
-/* The three headings below are the section's titles, so there is no separate "Projects" title */
+/* The headings below are the section's titles, so there is no separate "Projects" title */
 function Projects({ onOpenCaseStudy }) {
   return (
     <section
@@ -551,6 +552,7 @@ function Projects({ onOpenCaseStudy }) {
           onOpenCaseStudy={onOpenCaseStudy}
         />
         <EmailDesigns subheading="Email Marketing Designs" designs={EMAIL_DESIGNS} />
+        <SideQuests />
       </div>
     </section>
   );
