@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   animate,
   motion,
@@ -99,6 +100,7 @@ export function SideQuests({ subheading = "Side Quests", quests = QUESTS }) {
   const [front, setFront] = useState(0);
   const [cardW, setCardW] = useState(260);
   const [held, setHeld] = useState(false);
+  const [open, setOpen] = useState(false);
   const run = useRef(null);
   const drag = useRef({ on: false, x: 0, start: 0, moved: false });
 
@@ -112,7 +114,7 @@ export function SideQuests({ subheading = "Side Quests", quests = QUESTS }) {
     const el = stageRef.current;
     if (!el) return;
     const fit = () =>
-      setCardW(Math.round(Math.max(176, Math.min(320, el.clientWidth * 0.3))));
+      setCardW(Math.round(Math.max(176, Math.min(380, el.clientWidth * 0.3))));
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(el);
@@ -129,14 +131,22 @@ export function SideQuests({ subheading = "Side Quests", quests = QUESTS }) {
   };
   const step = (d) => go(Math.round(ring.get()) + d);
 
-  // autoplay only while seen and not held
+  // autoplay only while seen, not held and not opened
   useEffect(() => {
-    if (reduce || !inView || held) return;
+    if (reduce || !inView || held || open) return;
     const id = window.setInterval(() => go(Math.round(ring.get()) + 1), 3800);
     return () => window.clearInterval(id);
     // go only reads refs and the motion value
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduce, inView, held]);
+  }, [reduce, inView, held, open]);
+
+  // Escape closes the full size view
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   useEffect(() => () => run.current?.stop(), []);
 
@@ -177,16 +187,18 @@ export function SideQuests({ subheading = "Side Quests", quests = QUESTS }) {
     }
   };
 
+  // side card: bring it to the front. front card: open it full size
   const pick = (i) => {
     if (drag.current.moved) return;
     const now = ring.get();
     let d = wrap(i - Math.round(now), n);
     if (d > n / 2) d -= n;
     if (d !== 0) go(Math.round(now) + d);
+    else setOpen(true);
   };
 
   const current = quests[front];
-  const cardH = Math.round(cardW * 1.28);
+  const cardH = Math.round(cardW * 1.25); // 1080 x 1350
 
   return (
     <div className="mt-24 overflow-x-clip pb-8 md:mt-32">
@@ -209,6 +221,9 @@ export function SideQuests({ subheading = "Side Quests", quests = QUESTS }) {
           } else if (e.key === "ArrowLeft") {
             e.preventDefault();
             step(-1);
+          } else if (e.key === "Enter") {
+            e.preventDefault();
+            setOpen(true);
           }
         }}
         onPointerDown={onDown}
@@ -269,6 +284,25 @@ export function SideQuests({ subheading = "Side Quests", quests = QUESTS }) {
           <span className="ml-3 hidden text-[#e6e6e6]/60 sm:inline">{current.note}</span>
         </p>
       </div>
+
+      {/* full size view, click anywhere or press Escape to close */}
+      {open &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={current.title}
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 z-[9999] flex cursor-zoom-out items-center justify-center bg-black/90 p-4"
+          >
+            <img
+              src={current.image}
+              alt={`${current.title}, ${current.note}`}
+              className="max-h-full max-w-full rounded-lg object-contain"
+            />
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }
