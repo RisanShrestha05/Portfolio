@@ -14,7 +14,6 @@ import { WordmarkRevealFooter } from "@/components/ui/wordmark-reveal-footer";
 import { IvoryAndElmCaseStudy } from "@/components/projects/ivory-elm-case-study";
 import { EmailScraperCaseStudy } from "@/components/projects/email-scraper-case-study";
 import figma from "devicon/icons/figma/figma-original.svg";
-import xd from "devicon/icons/xd/xd-original.svg";
 import canva from "devicon/icons/canva/canva-original.svg";
 import notion from "devicon/icons/notion/notion-original.svg";
 import vscode from "devicon/icons/vscode/vscode-original.svg";
@@ -255,6 +254,24 @@ const FramerLogo = (
   </svg>
 );
 
+const IllustratorLogo = (
+  <svg viewBox="0 0 128 128" className="h-full w-full" aria-hidden="true">
+    <rect x="4" y="4" width="120" height="120" rx="26" fill="#330000" />
+    <rect x="4" y="4" width="120" height="120" rx="26" fill="none" stroke="#FF9A00" strokeWidth="5" />
+    <text
+      x="64"
+      y="84"
+      textAnchor="middle"
+      fontFamily="Arial, Helvetica, sans-serif"
+      fontWeight="700"
+      fontSize="60"
+      fill="#FF9A00"
+    >
+      Ai
+    </text>
+  </svg>
+);
+
 const InDesignLogo = (
   <svg viewBox="0 0 128 128" className="h-full w-full" aria-hidden="true">
     <rect x="4" y="4" width="120" height="120" rx="26" fill="#49021F" />
@@ -279,7 +296,7 @@ const SKILL_GROUPS = [
     items: [
       { id: "figma", name: "Figma", icon: logo(figma) },
       { id: "framer", name: "Framer", icon: FramerLogo },
-      { id: "xd", name: "Adobe XD", icon: logo(xd) },
+      { id: "illustrator", name: "Adobe Illustrator", icon: IllustratorLogo },
       { id: "indesign", name: "Adobe InDesign", icon: InDesignLogo },
       { id: "canva", name: "Canva", icon: logo(canva) },
       { id: "notion", name: "Notion", icon: logo(notion) },
